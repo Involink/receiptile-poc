@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Receiptile POC — Powered by Involink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#007070;--teal-d:#005555;--teal-l:#E8F7F5;--teal-ll:#F0FBF9;
+  --turq:#3ECAB0;--turq-d:#2AAA90;--turq-l:#D4F5ED;
+  --blue:#48ACF0;--g1:#45494C;--g2:#8F9499;--g3:#B9C0C9;--g4:#DCDFE2;
+  --red:#EB0A42;--white:#fff;--bg:#F7FAFA;
+  --shadow:0 2px 12px rgba(0,112,112,0.08);
+  --radius:10px;--radius-sm:7px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--g1);min-height:100vh}
+
+/* ── TOP NAV ── */
+nav{
+  background:var(--teal);padding:0 32px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(0,80,80,0.25);
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-icon{width:32px;height:32px;background:var(--turq);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-icon i{font-size:16px;color:var(--teal-d)}
+.nav-title{color:#fff;font-weight:600;font-size:15px;letter-spacing:-0.3px}
+.nav-sub{color:var(--turq);font-size:9.5px;letter-spacing:2px;display:block;line-height:1}
+.nav-right{display:flex;align-items:center;gap:10px}
+#status-pill{padding:4px 13px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid;transition:all 0.3s;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.65)}
+.reset-btn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:5px 14px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:500;font-family:'Poppins',sans-serif;transition:background 0.2s}
+.reset-btn:hover{background:rgba(255,255,255,0.22)}
+
+/* ── HERO ── */
+.hero{background:var(--teal-d);padding:28px 32px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-left h1{font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1.15}
+.hero-left h1 span{color:var(--turq)}
+.hero-left p{font-size:12px;color:rgba(255,255,255,0.55);margin-top:5px}
+.hero-chips{display:flex;gap:7px;flex-wrap:wrap}
+.hero-chip{background:rgba(62,202,176,0.12);border:1px solid rgba(62,202,176,0.3);border-radius:20px;padding:4px 11px;font-size:10px;color:var(--turq);display:flex;align-items:center;gap:5px}
+.hero-chip i{font-size:12px}
+
+/* ── MAIN GRID ── */
+.main{display:grid;grid-template-columns:1fr 200px 1fr;min-height:calc(100vh - 56px - 85px - 46px);background:var(--white)}
+.panel{padding:20px 18px;border-right:1px solid var(--g4)}
+.panel:last-child{border-right:none}
+.panel-hdr{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--g2);letter-spacing:0.5px;padding-bottom:10px;border-bottom:1px solid var(--g4);margin-bottom:14px;text-transform:uppercase}
+.panel-hdr i{font-size:15px;color:var(--teal)}
+
+/* ── LEFT PANEL ── */
+.sample-label{font-size:9.5px;font-weight:600;color:var(--g2);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:8px}
+.receipt-card{background:var(--teal-ll);border:1px solid var(--g4);border-radius:var(--radius-sm);padding:10px 13px;cursor:pointer;transition:border-color 0.15s,background 0.15s;margin-bottom:7px}
+.receipt-card:hover{border-color:var(--turq);background:var(--turq-l)}
+.receipt-card-name{font-size:12.5px;font-weight:500;color:var(--teal)}
+.receipt-card-meta{font-size:10px;color:var(--g2);margin-top:2px}
+.custom-btn{background:transparent;border:1px solid var(--teal);color:var(--teal);padding:8px;border-radius:var(--radius-sm);cursor:pointer;font-size:11px;font-weight:500;width:100%;margin-top:4px;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;transition:background 0.15s}
+.custom-btn:hover{background:var(--teal-l)}
+.custom-ta{width:100%;height:155px;background:var(--teal-ll);border:1px solid var(--g4);border-radius:var(--radius-sm);padding:10px;font-size:10.5px;font-family:'Courier New',monospace;color:var(--g1);resize:vertical;outline:none;line-height:1.7;transition:border-color 0.2s}
+.custom-ta:focus{border-color:var(--turq)}
+.print-btn{background:var(--turq);border:none;color:var(--teal-d);padding:9px;border-radius:var(--radius-sm);cursor:pointer;font-size:12px;font-weight:600;width:100%;margin-top:8px;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;transition:background 0.15s}
+.print-btn:hover{background:var(--turq-d)}
+.thermal{background:#fff;border-radius:4px;padding:12px 11px;font-family:'Courier New',monospace;font-size:10px;color:#1a1a1a;line-height:1.8;min-height:170px;border:1px solid var(--g4);position:relative;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.thermal::before{content:'';position:absolute;top:-5px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0,#fff 8px,transparent 8px,transparent 12px)}
+.cursor{display:inline-block;width:7px;height:13px;background:#333;margin-left:2px;vertical-align:middle;animation:blink 0.6s infinite}
+.sig-box{margin-top:10px;background:var(--teal-l);border:1px solid rgba(0,112,112,0.2);border-radius:var(--radius-sm);padding:8px 10px}
+.sig-label{font-size:9px;color:var(--teal);font-weight:600;letter-spacing:0.5px;margin-bottom:3px;text-transform:uppercase}
+.sig-val{font-size:8.5px;color:var(--teal-d);font-family:'Courier New',monospace;word-break:break-all;line-height:1.5}
+.uuid-line{font-size:9px;color:var(--g2);margin-top:6px}
+.hw-badge{background:var(--teal-l);border:1px solid rgba(0,112,112,0.15);border-radius:var(--radius-sm);padding:6px 9px;font-size:9px;color:var(--teal);margin-top:8px;display:flex;align-items:center;gap:6px}
+.hw-badge i{font-size:12px;flex-shrink:0}
+
+/* ── CENTER PANEL ── */
+.center-col{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;border-right:1px solid var(--g4)}
+.nfc-label{font-size:8.5px;font-weight:600;color:var(--g2);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.tile{width:104px;height:142px;background:var(--teal-ll);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--g4);cursor:default;transition:all 0.3s;position:relative;overflow:visible}
+.tile.ready{border-color:var(--turq);border-width:2px;background:var(--turq-l);cursor:pointer}
+.tile.done{border-color:var(--teal)}
+.tile-icon{font-size:28px;position:relative;z-index:1}
+.tile-name{font-size:7.5px;color:var(--g2);letter-spacing:2px;font-weight:600;position:relative;z-index:1}
+.tile-model{font-size:7px;color:var(--g3);letter-spacing:1px}
+.pulse-ring{position:absolute;inset:-8px;border-radius:22px;border:2px solid var(--turq);animation:pulse-ring 2s ease-out infinite;pointer-events:none;opacity:0}
+.pulse-ring:nth-child(2){animation-delay:0.65s}
+.pulse-ring:nth-child(3){animation-delay:1.3s}
+.qr-area{margin-top:16px;text-align:center;display:none}
+.qr-label{font-size:8.5px;color:var(--g2);letter-spacing:0.5px;margin-bottom:5px}
+.qr-border{border:2px solid var(--turq);border-radius:6px;overflow:hidden;display:inline-block}
+.qr-url{font-size:8px;color:var(--teal);font-family:'Courier New',monospace;margin-top:4px}
+.tap-btn{background:var(--turq);border:none;color:var(--teal-d);padding:9px 18px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:600;margin-top:13px;font-family:'Poppins',sans-serif;display:none;align-items:center;gap:6px;animation:pulse-btn 1.5s infinite;transition:background 0.15s}
+.tap-btn:hover{background:var(--turq-d)}
+.tap-btn i{font-size:13px}
+.hw-chips{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:16px}
+.hw-chip{background:var(--teal-ll);border:1px solid var(--g4);border-radius:var(--radius-sm);padding:5px 8px;font-size:8.5px;color:var(--g2);text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
+.hw-chip i{font-size:11px;color:var(--teal)}
+
+/* ── PHONE ── */
+.phone-shell{width:200px;background:#0a0a0a;border-radius:34px;padding:10px 7px;border:2.5px solid #1a1a1a;box-shadow:0 16px 40px rgba(0,0,0,0.2)}
+.phone-notch{display:flex;justify-content:center;margin-bottom:5px}
+.phone-notch-inner{width:54px;height:14px;background:#0a0a0a;border-radius:8px;border:1.5px solid #1a1a1a}
+.phone-screen{background:var(--teal-d);border-radius:22px;min-height:350px;overflow:hidden;transition:background 0.3s}
+.phone-screen.light{background:#fff}
+.phone-home{display:flex;justify-content:center;margin-top:7px}
+.phone-home-bar{width:46px;height:3px;background:#222;border-radius:3px}
+.locked-screen{min-height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px 16px}
+.lock-ring{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.lock-ring i{font-size:20px;color:rgba(255,255,255,0.5)}
+.locked-title{font-size:12px;font-weight:500;color:var(--turq);margin-bottom:5px}
+.locked-sub{font-size:10px;color:rgba(255,255,255,0.35)}
+.receipt-screen{min-height:350px;background:#fafafa;overflow-y:auto;max-height:350px;animation:fadeIn 0.3s ease}
+.r-topbar{background:var(--teal);padding:7px 11px;display:flex;align-items:center;gap:6px}
+.r-dot{width:6px;height:6px;background:var(--turq);border-radius:50%}
+.r-url-txt{font-size:8px;color:rgba(255,255,255,0.6);font-family:'Courier New',monospace}
+.r-body{padding:12px 13px 14px}
+.r-merchant{text-align:center;padding-bottom:9px;border-bottom:1px dashed #ddd;margin-bottom:9px}
+.r-merchant-name{font-size:13px;font-weight:600;color:var(--teal)}
+.r-merchant-addr{font-size:9px;color:var(--g2);margin-top:2px}
+.r-item{display:flex;justify-content:space-between;font-size:9.5px;color:#333;padding:2px 0}
+.r-divider{border:none;border-top:1px dashed #ddd;margin:6px 0}
+.r-total-row{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--teal)}
+.r-verified{background:#e8f7f5;border:1px solid rgba(0,112,112,0.2);border-radius:7px;padding:6px 9px;display:flex;align-items:center;gap:7px;margin-top:9px}
+.r-verified i{font-size:16px;color:var(--teal);flex-shrink:0}
+.r-verified-label{font-size:8.5px;font-weight:600;color:var(--teal)}
+.r-verified-sig{font-size:7.5px;color:var(--g2);font-family:'Courier New',monospace;margin-top:1px}
+.r-json-btn{display:block;width:100%;margin-top:7px;background:transparent;border:1px solid var(--teal);color:var(--teal);border-radius:6px;padding:5px;cursor:pointer;font-size:9px;font-family:'Poppins',sans-serif;transition:background 0.15s}
+.r-json-btn:hover{background:var(--teal-l)}
+.r-json-box{margin-top:5px;background:var(--teal-d);border-radius:6px;padding:8px;font-size:7.5px;color:var(--turq);font-family:'Courier New',monospace;max-height:130px;overflow-y:auto;line-height:1.75;word-break:break-all}
+.export-row{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;padding:0 4px}
+.exp-btn{background:#fff;border:1px solid var(--g4);color:var(--g1);padding:5px 11px;border-radius:20px;cursor:pointer;font-size:10px;font-family:'Poppins',sans-serif;display:flex;align-items:center;gap:4px;transition:border-color 0.15s,color 0.15s}
+.exp-btn:hover{border-color:var(--turq);color:var(--teal)}
+.exp-btn i{font-size:11px}
+.exported-screen{min-height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center;background:var(--teal-l);animation:fadeIn 0.3s ease}
+.exp-icon-big{font-size:40px;margin-bottom:12px}
+.exp-title{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:5px}
+.exp-sub{font-size:10px;color:var(--g2);line-height:1.6}
+
+/* ── LOG STRIP ── */
+.log-strip{background:#fff;border-top:1px solid var(--g4);padding:9px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px}
+.log-tag{font-size:9px;font-weight:600;color:var(--teal);letter-spacing:2px;flex-shrink:0;text-transform:uppercase}
+.log-empty{font-size:10px;color:var(--g3)}
+.log-entry{font-size:9.5px;font-family:'Courier New',monospace}
+.log-ts{color:var(--g3);margin-right:4px}
+
+/* ── FOOTER ── */
+footer{background:var(--teal-d);padding:10px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer span{font-size:9.5px;color:rgba(255,255,255,0.4)}
+footer a{font-size:9.5px;color:var(--turq);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pulse-ring{0%{transform:scale(0.85);opacity:0.9}100%{transform:scale(2.1);opacity:0}}
+@keyframes pulse-btn{0%,100%{box-shadow:0 0 0 0 rgba(62,202,176,0.5)}70%{box-shadow:0 0 0 8px rgba(62,202,176,0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .main{grid-template-columns:1fr}
+  .center-col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px;border-right:none;border-bottom:1px solid var(--g4);border-top:1px solid var(--g4)}
+  .panel{border-right:none;border-bottom:1px solid var(--g4)}
+  .hero{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon"><i class="ti ti-link"></i></div>
+    <div>
+      <span class="nav-title">Receiptile POC</span>
+      <span class="nav-sub">POWERED BY INVOLINK</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div id="status-pill">Idle</div>
+    <button class="reset-btn" onclick="resetAll()">&#x21BA; Reset</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <h1>Receiptile <span>POC Simulation</span></h1>
+    <p>Phase 1 · Select a receipt, trigger the NFC flow, view on phone</p>
+  </div>
+  <div class="hero-chips">
+    <div class="hero-chip"><i class="ti ti-printer"></i> Sewoo SLK-T323EB</div>
+    <div class="hero-chip"><i class="ti ti-signal-4g"></i> NTAG216 · 13.56MHz</div>
+    <div class="hero-chip"><i class="ti ti-cpu"></i> PN532 Module</div>
+    <div class="hero-chip"><i class="ti ti-shield-check"></i> Ed25519 Signed</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: POS Terminal -->
+  <div class="panel">
+    <div class="panel-hdr"><i class="ti ti-device-desktop"></i> POS Terminal</div>
+    <div id="left-content"></div>
+  </div>
+
+  <!-- CENTER: NFC Tile -->
+  <div class="center-col">
+    <div class="nfc-label">NFC Tile</div>
+    <div class="tile" id="nfc-tile" onclick="handleTap()">
+      <div class="tile-icon" id="tile-icon">📲</div>
+      <div class="tile-name">RECEIPTILE</div>
+      <div class="tile-model">NTAG216</div>
+    </div>
+    <div class="qr-area" id="qr-area">
+      <div class="qr-label">Scan or Tap</div>
+      <div class="qr-border">
+        <svg id="qr-svg" width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="90" height="90" fill="white"/>
+          <g id="qr-g"></g>
+        </svg>
+      </div>
+      <div class="qr-url" id="qr-url-text">/r/…</div>
+    </div>
+    <button class="tap-btn" id="tap-btn" onclick="handleTap()">
+      <i class="ti ti-hand-finger"></i> TAP PHONE
+    </button>
+    <div class="hw-chips" id="hw-chips">
+      <div class="hw-chip"><i class="ti ti-printer"></i> Sewoo SLK-T323EB</div>
+      <div class="hw-chip"><i class="ti ti-signal-4g"></i> NTAG216 · 888 bytes</div>
+      <div class="hw-chip"><i class="ti ti-cpu"></i> PN532 · USB-UART</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Phone -->
+  <div class="panel" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div class="panel-hdr" style="width:100%"><i class="ti ti-device-mobile"></i> Customer Phone</div>
+    <div class="phone-shell">
+      <div class="phone-notch"><div class="phone-notch-inner"></div></div>
+      <div class="phone-screen" id="phone-screen">
+        <div class="locked-screen">
+          <div class="lock-ring"><i class="ti ti-lock"></i></div>
+          <div class="locked-title">Waiting for tap…</div>
+          <div class="locked-sub">No app needed</div>
+        </div>
+      </div>
+      <div class="phone-home"><div class="phone-home-bar"></div></div>
+    </div>
+    <div class="export-row" id="export-row" style="display:none">
+      <button class="exp-btn" onclick="handleExport('PDF')"><i class="ti ti-file-type-pdf"></i> PDF</button>
+      <button class="exp-btn" onclick="handleExport('Wallet')"><i class="ti ti-credit-card"></i> Wallet</button>
+      <button class="exp-btn" onclick="handleExport('Xero')"><i class="ti ti-chart-bar"></i> Xero</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- LOG STRIP -->
+<div class="log-strip">
+  <span class="log-tag">Log</span>
+  <span class="log-empty" id="log-empty">Select a receipt to begin the simulation…</span>
+  <div id="log-entries" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Receiptile POC · Phase 1 · Mohammad Sayfe · May 2026</span>
+  <a href="https://involink.io" target="_blank" rel="noopener">Powered by Involink</a>
+</footer>
+
+<script>
+const TEAL='#007070',TEAL_D='#005555',TURQ='#3ECAB0';
+
+const SAMPLES=[
+  {id:'r001',merchant:'The Corner Café',address:'12 King St, Amman JO',
+   items:[{name:'Flat White',qty:1,price:5.50},{name:'Banana Bread',qty:1,price:7.00},{name:'Oat Milk',qty:1,price:0.80}],
+   tax:1.33,total:14.63,currency:'JD',date:'21 May 2026',time:'10:34 AM'},
+  {id:'r002',merchant:'Sakura Ramen House',address:'88 Rainbow St, Amman JO',
+   items:[{name:'Tonkotsu Ramen',qty:2,price:18.00},{name:'Gyoza (6pc)',qty:1,price:12.50},{name:'Matcha Latte',qty:1,price:6.00}],
+   tax:5.45,total:59.95,currency:'JD',date:'21 May 2026',time:'12:47 PM'},
+  {id:'r003',merchant:'TechGear Store',address:'45 Mecca St, Amman JO',
+   items:[{name:'USB-C Cable 2m',qty:2,price:14.99},{name:'Screen Protector',qty:1,price:19.99},{name:'Phone Stand',qty:1,price:24.99}],
+   tax:6.90,total:80.86,currency:'JD',date:'21 May 2026',time:'15:12 PM'},
+];
+
+let state='idle',activeReceipt=null,receiptUUID='',signature='',printLines=[],showJSON=false,logs=[];
+
+function ts(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+
+function fakeSign(r){
+  let h=0,p=JSON.stringify({id:r.id,total:r.total,ts:Date.now()});
+  for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0;}
+  return Math.abs(h).toString(16).padStart(8,'0').repeat(8).substring(0,64);
+}
+function mkUUID(){
+  return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+    const r=Math.random()*16|0;return(c==='x'?r:(r&0x3|0x8)).toString(16);
+  });
+}
+
+function setStatus(label,bg,col){
+  const p=document.getElementById('status-pill');
+  p.textContent=label;p.style.background=bg;p.style.borderColor=col;p.style.color=col;
+}
+
+function addLog(msg,type='info'){
+  if(logs.length>=6)logs.shift();
+  logs.push({msg,type,ts:ts()});
+  renderLog();
+}
+
+function renderLog(){
+  const el=document.getElementById('log-entries');
+  document.getElementById('log-empty').style.display=logs.length?'none':'';
+  el.innerHTML=logs.map(l=>{
+    const c=l.type==='success'?TURQ:l.type==='pulse'?'#C8933A':'#8F9499';
+    return`<span class="log-entry"><span class="log-ts">[${l.ts}]</span><span style="color:${c}">${l.msg}</span></span>`;
+  }).join('');
+}
+
+function parseCustom(text){
+  const lines=text.trim().split('\n').filter(Boolean);
+  const merchant=lines[0]||'Unknown';
+  const items=[];let total=0;
+  lines.slice(2).forEach(line=>{
+    const m=line.match(/^(.+?)\s+([\d.]+)\s*$/);
+    if(m&&!line.toLowerCase().includes('total')){
+      const price=parseFloat(m[2]);
+      items.push({name:m[1].trim(),qty:1,price});total+=price;
+    }
+  });
+  const tl=lines.find(l=>l.toLowerCase().includes('total'));
+  if(tl){const m=tl.match(/[\d.]+/g);if(m)total=parseFloat(m[m.length-1]);}
+  return{id:'custom',merchant,address:lines[1]||'',
+    items:items.length?items:[{name:'Item',qty:1,price:total}],
+    tax:+(total*0.1).toFixed(2),total:+total.toFixed(2),currency:'JD',
+    date:'21 May 2026',time:new Date().toLocaleTimeString()};
+}
+
+function drawQR(uuid){
+  const cells=21,size=90,cell=size/cells;
+  const finders=new Set();
+  [[0,0],[0,14],[14,0]].forEach(([r,c])=>{
+    for(let dr=0;dr<7;dr++)for(let dc=0;dc<7;dc++){
+      const o=dr===0||dr===6||dc===0||dc===6,i=dr>=2&&dr<=4&&dc>=2&&dc<=4;
+      if(o||i)finders.add(`${r+dr},${c+dc}`);
+    }
+  });
+  let rects='';
+  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
+    const k=`${r},${c}`;
+    const dark=finders.has(k)||((r*17+c*13+42)%3===0)||((r+c)%5===0&&r>8);
+    if(dark)rects+=`<rect x="${(c*cell).toFixed(1)}" y="${(r*cell).toFixed(1)}" width="${(cell-0.3).toFixed(1)}" height="${(cell-0.3).toFixed(1)}" fill="${TEAL_D}"/>`;
+  }
+  document.getElementById('qr-g').innerHTML=rects;
+  document.getElementById('qr-url-text').textContent=`/r/${uuid.substring(0,8)}…`;
+}
+
+async function startFlow(receipt){
+  state='printing';activeReceipt=null;signature='';receiptUUID='';
+  printLines=[];showJSON=false;logs=[];
+  setStatus('Printing…','rgba(62,202,176,0.18)',TURQ);
+  document.getElementById('qr-area').style.display='none';
+  document.getElementById('tap-btn').style.display='none';
+  document.getElementById('export-row').style.display='none';
+  document.getElementById('hw-chips').style.display='flex';
+  const tile=document.getElementById('nfc-tile');
+  tile.className='tile';
+  tile.innerHTML=`<div class="tile-icon">📲</div><div class="tile-name">RECEIPTILE</div><div class="tile-model">NTAG216</div>`;
+  document.getElementById('phone-screen').className='phone-screen';
+  document.getElementById('phone-screen').innerHTML=`
+    <div class="locked-screen">
+      <div class="lock-ring"><i class="ti ti-printer" style="font-size:20px;color:rgba(255,255,255,0.5)"></i></div>
+      <div class="locked-title">Capturing receipt…</div>
+      <div class="locked-sub">Sewoo SLK-T323EB printing</div>
+    </div>`;
+  renderLog();
+  addLog('Sewoo SLK-T323EB · print job sent via ESC/POS · LAN port 9100','info');
+  renderLeftPrinting();
+
+  const lines=[
+    receipt.merchant,receipt.address||'',
+    '─────────────────────────',
+    ...receipt.items.map(i=>`${i.name.padEnd(15)} ${i.qty>1?i.qty+'x ':'   '}JD ${(i.price*i.qty).toFixed(2)}`),
+    '─────────────────────────',
+    `Tax (10%)        JD ${receipt.tax.toFixed(2)}`,
+    `TOTAL            JD ${receipt.total.toFixed(2)}`,
+    '─────────────────────────',
+    `${receipt.date}  ${receipt.time}`,
+    'Thank you! | شكراً لك',
+  ];
+
+  for(let i=0;i<lines.length;i++){
+    await new Promise(r=>setTimeout(r,155));
+    printLines.push(lines[i]);
+    renderLeftPrinting();
+  }
+
+  await new Promise(r=>setTimeout(r,360));
+  addLog('PN532 module · receipt captured via OCR','success');
+  state='ready';
+  setStatus('NFC Ready','rgba(0,112,112,0.18)',TEAL);
+
+  await new Promise(r=>setTimeout(r,300));
+  const sig=fakeSign(receipt);
+  const uid=mkUUID();
+  signature=sig;receiptUUID=uid;
+  activeReceipt={...receipt,uuid:uid,signature:sig};
+
+  addLog(`Parsed → ${receipt.items.length} items · JD ${receipt.total.toFixed(2)}`,'success');
+  addLog(`Ed25519 signed → ${sig.substring(0,14)}…`,'success');
+  addLog(`UUID → ${uid.substring(0,16)}…`,'info');
+  addLog('NTAG216 tag encoded · waiting for tap ✦','pulse');
+
+  renderLeftSigned();
+  tile.className='tile ready';
+  tile.innerHTML=`
+    <div class="pulse-ring"></div><div class="pulse-ring"></div><div class="pulse-ring"></div>
+    <div class="tile-icon" style="position:relative;z-index:1;font-size:28px">📲</div>
+    <div class="tile-name" style="position:relative;z-index:1">RECEIPTILE</div>
+    <div class="tile-model">NTAG216</div>`;
+  document.getElementById('hw-chips').style.display='none';
+  drawQR(uid);
+  document.getElementById('qr-area').style.display='block';
+  const tb=document.getElementById('tap-btn');
+  tb.style.display='flex';
+
+  document.getElementById('phone-screen').innerHTML=`
+    <div class="locked-screen">
+      <div class="lock-ring" style="border-color:var(--turq);animation:pulse-btn 1.5s infinite">
+        <i class="ti ti-wave-sine" style="font-size:20px;color:var(--turq)"></i>
+      </div>
+      <div class="locked-title">Tap tile to receive</div>
+      <div class="locked-sub">iPhone or Android · no app needed</div>
+    </div>`;
+}
+
+async function handleTap(){
+  if(state!=='ready')return;
+  state='tapping';
+  setStatus('Tapping…','rgba(62,202,176,0.18)',TURQ);
+  const tile=document.getElementById('nfc-tile');
+  tile.className='tile';
+  tile.innerHTML=`<div class="tile-icon" style="font-size:28px">⚡</div><div class="tile-name">READING</div><div class="tile-model">NTAG216</div>`;
+  document.getElementById('tap-btn').style.display='none';
+  addLog('NFC tap detected · iPhone/Android · NTAG216','success');
+
+  await new Promise(r=>setTimeout(r,520));
+  addLog(`FastAPI GET /r/${receiptUUID.substring(0,8)}… · serving receipt page`,'info');
+  await new Promise(r=>setTimeout(r,340));
+
+  state='done';
+  setStatus('Complete ✓','rgba(0,112,112,0.22)',TEAL);
+  tile.className='tile done';
+  tile.innerHTML=`<div class="tile-icon" style="font-size:28px">✅</div><div class="tile-name">RECEIPTILE</div><div class="tile-model">NTAG216</div>`;
+  renderReceiptPhone();
+  document.getElementById('export-row').style.display='flex';
+  addLog('Receipt page loaded on customer phone ✓','success');
+}
+
+function handleExport(type){
+  const icons={PDF:'📄',Wallet:'🎫',Xero:'📊'};
+  const msgs={PDF:'Saved to Downloads as PDF',Wallet:'Added to Apple Wallet',Xero:'Submitted to Xero expense inbox'};
+  const ps=document.getElementById('phone-screen');
+  ps.className='phone-screen light';
+  ps.innerHTML=`
+    <div class="exported-screen">
+      <div class="exp-icon-big">${icons[type]||'✅'}</div>
+      <div class="exp-title">Exported to ${type}</div>
+      <div class="exp-sub">${msgs[type]||''}<br/>${activeReceipt.merchant} · JD ${activeReceipt.total.toFixed(2)}</div>
+    </div>`;
+  addLog(`Customer exported receipt → ${type}`,'success');
+}
+
+function toggleJSON(){
+  showJSON=!showJSON;
+  renderReceiptPhone();
+}
+
+function renderLeftInit(){
+  document.getElementById('left-content').innerHTML=`
+    <div class="sample-label">Sample Receipts</div>
+    ${SAMPLES.map(r=>`
+      <div class="receipt-card" onclick='startFlow(${JSON.stringify(r)})'>
+        <div class="receipt-card-name">${r.merchant}</div>
+        <div class="receipt-card-meta">${r.items.length} items · JD ${r.total.toFixed(2)}</div>
+      </div>`).join('')}
+    <button class="custom-btn" onclick="showCustom()">
+      <i class="ti ti-plus"></i> Enter custom receipt
+    </button>`;
+}
+
+function showCustom(){
+  document.getElementById('left-content').innerHTML=`
+    <div class="sample-label" style="margin-bottom:7px">Custom Receipt Text</div>
+    <textarea class="custom-ta" id="custom-ta">The Workshop\n14 George St, Amman\n\nCappuccino      4.50\nCroissant       6.00\nSoy Milk        0.50\n\nTotal:         11.00</textarea>
+    <button class="print-btn" onclick="startFlow(parseCustom(document.getElementById('custom-ta').value))">
+      <i class="ti ti-printer"></i> Print & Capture
+    </button>
+    <button class="custom-btn" style="margin-top:7px" onclick="renderLeftInit()">Cancel</button>`;
+}
+
+function renderLeftPrinting(){
+  document.getElementById('left-content').innerHTML=`
+    <div class="sample-label" style="margin-bottom:7px">Thermal Printer Output</div>
+    <div class="thermal">
+      ${printLines.map(l=>`<div style="white-space:pre;font-weight:${l.startsWith('TOTAL')?'600':'400'};font-size:${l.startsWith('TOTAL')?'11':'10'}px;color:${l.startsWith('─')?'#ccc':l.startsWith('TOTAL')?'#000':'#1a1a1a'}">${l}</div>`).join('')}
+      ${state==='printing'?'<span class="cursor"></span>':''}
+    </div>
+    <div class="hw-badge"><i class="ti ti-printer"></i> Sewoo SLK-T323EB · ESC/POS · LAN port 9100</div>`;
+}
+
+function renderLeftSigned(){
+  renderLeftPrinting();
+  document.getElementById('left-content').innerHTML+=`
+    <div class="sig-box">
+      <div class="sig-label">Ed25519 Signature</div>
+      <div class="sig-val">${signature}</div>
+    </div>
+    <div class="uuid-line">UUID: <span style="font-family:'Courier New',monospace;color:var(--g1)">${receiptUUID}</span></div>
+    <div class="hw-badge"><i class="ti ti-cpu"></i> PN532 · writing URL to NTAG216 sticker</div>`;
+}
+
+function renderReceiptPhone(){
+  const r=activeReceipt;
+  const subtotal=r.items.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);
+  const ps=document.getElementById('phone-screen');
+  ps.className='phone-screen light';
+  ps.innerHTML=`
+    <div class="receipt-screen">
+      <div class="r-topbar">
+        <div class="r-dot"></div>
+        <span class="r-url-txt">involink.io/r/${r.uuid.substring(0,8)}…</span>
+      </div>
+      <div class="r-body">
+        <div class="r-merchant">
+          <div class="r-merchant-name">${r.merchant}</div>
+          ${r.address?`<div class="r-merchant-addr">${r.address}</div>`:''}
+          <div class="r-merchant-addr">${r.date} · ${r.time}</div>
+        </div>
+        ${r.items.map(i=>`<div class="r-item"><span>${i.qty>1?i.qty+'× ':''}${i.name}</span><span>JD ${(i.price*i.qty).toFixed(2)}</span></div>`).join('')}
+        <hr class="r-divider"/>
+        <div class="r-item" style="color:var(--g2)"><span>Subtotal</span><span>JD ${subtotal}</span></div>
+        <div class="r-item" style="color:var(--g2)"><span>Tax (10%)</span><span>JD ${r.tax.toFixed(2)}</span></div>
+        <hr class="r-divider"/>
+        <div class="r-total-row"><span>TOTAL</span><span>JD ${r.total.toFixed(2)}</span></div>
+        <div class="r-verified">
+          <i class="ti ti-shield-check"></i>
+          <div>
+            <div class="r-verified-label">Ed25519 Verified · Involink</div>
+            <div class="r-verified-sig">${r.signature.substring(0,24)}…</div>
+          </div>
+        </div>
+        <button class="r-json-btn" onclick="toggleJSON()">${showJSON?'Hide':'View'} signed JSON</button>
+        ${showJSON?`<div class="r-json-box">${JSON.stringify({uuid:r.uuid,merchant:r.merchant,date:r.date,items:r.items,total:r.total,currency:r.currency,signature:r.signature.substring(0,28)+'…'},null,2)}</div>`:''}
+      </div>
+    </div>`;
+}
+
+function resetAll(){
+  state='idle';activeReceipt=null;signature='';receiptUUID='';
+  printLines=[];showJSON=false;logs=[];
+  setStatus('Idle','rgba(255,255,255,0.1)','rgba(255,255,255,0.4)');
+  const tile=document.getElementById('nfc-tile');
+  tile.className='tile';
+  tile.innerHTML=`<div class="tile-icon">📲</div><div class="tile-name">RECEIPTILE</div><div class="tile-model">NTAG216</div>`;
+  document.getElementById('qr-area').style.display='none';
+  document.getElementById('tap-btn').style.display='none';
+  document.getElementById('export-row').style.display='none';
+  document.getElementById('hw-chips').style.display='flex';
+  const ps=document.getElementById('phone-screen');
+  ps.className='phone-screen';
+  ps.innerHTML=`
+    <div class="locked-screen">
+      <div class="lock-ring"><i class="ti ti-lock"></i></div>
+      <div class="locked-title">Waiting for tap…</div>
+      <div class="locked-sub">No app needed</div>
+    </div>`;
+  renderLog();
+  renderLeftInit();
+}
+
+renderLeftInit();
+</script>
+</body>
+</html>
